@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Makalah Otomatis v3 (SMA/SMK & Kuliah)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header no-print">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">📄</div>
+        <div>
+          <h1>Generator Makalah Otomatis</h1>
+          <p class="subtitle">Biru Gelap • Standar SMA/SMK & Kuliah • Custom Penuh</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-contoh" class="btn btn-secondary" type="button">Contoh</button>
+        <button id="btn-reset" class="btn btn-secondary" type="button">Reset</button>
+        <button id="btn-cetak" class="btn btn-primary" type="button">Cetak / PDF</button>
+      </div>
+    </div>
+    <div class="mobile-tabs" role="tablist">
+      <button id="tab-editor" class="tab-btn active" type="button">Editor</button>
+      <button id="tab-pratinjau" class="tab-btn" type="button">Pratinjau</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Panel Editor -->
+    <section id="panel-editor" class="panel-editor no-print">
+      
+      <!-- Pengaturan Kustom & Standar Akademik -->
+      <div class="card card-highlight">
+        <h2>1. Pengaturan Kustom & Standar Format</h2>
+        <p class="hint">Pilih preset SMA/SMK atau Kuliah, lalu atur font, spasi, dan margin sesuai aturan guru/dosenmu.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cfg-jenjang">Standar Jenjang</label>
+            <select id="cfg-jenjang">
+              <option value="sma">SMA / SMK (Standar Sekolah)</option>
+              <option value="kuliah" selected>Kuliah / Perguruan Tinggi (4-4-3-3)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cfg-font">Jenis Huruf (Font)</label>
+            <select id="cfg-font">
+              <option value='"Times New Roman", Times, serif' selected>Times New Roman</option>
+              <option value='Arial, Helvetica, sans-serif'>Arial</option>
+              <option value='Calibri, "Segoe UI", sans-serif'>Calibri</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cfg-fontsize">Ukuran Huruf Isi</label>
+            <select id="cfg-fontsize">
+              <option value="11pt">11 pt</option>
+              <option value="12pt" selected>12 pt (Standar)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cfg-spacing">Spasi Baris</label>
+            <select id="cfg-spacing">
+              <option value="1.15">1.15</option>
+              <option value="1.5" selected>1.5 (Standar)</option>
+              <option value="2">2.0 (Ganda)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cfg-margin">Margin Cetak PDF (Kiri-Atas-Kanan-Bawah)</label>
+            <select id="cfg-margin">
+              <option value="30mm 25mm 25mm 25mm">Standar Sekolah (3-2.5-2.5-2.5 cm)</option>
+              <option value="40mm 40mm 30mm 30mm" selected>Standar Kuliah (4-4-3-3 cm)</option>
+              <option value="30mm 30mm 30mm 30mm">Simetris (3-3-3-3 cm)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cfg-logo-size">Ukuran Logo Cover</label>
+            <select id="cfg-logo-size">
+              <option value="90px">Kecil (90px)</option>
+              <option value="120px" selected>Sedang (120px)</option>
+              <option value="150px">Besar (150px)</option>
+            </select>
+          </div>
+        </div>
+        <div class="toggle-grid">
+          <label class="checkbox-label">
+            <input type="checkbox" id="chk-kata-pengantar" checked />
+            Sertakan Kata Pengantar
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="chk-daftar-isi" checked />
+            Sertakan Daftar Isi
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="chk-pustaka" checked />
+            Sertakan Daftar Pustaka
+          </label>
+        </div>
+      </div>
+
+      <!-- Opsi 1 & 2: Kerangka Otomatis & Prompt AI -->
+      <div class="card">
+        <h2>2. Kerangka Otomatis & Prompt AI</h2>
+        <div class="form-group">
+          <label for="quick-judul">Judul Makalah</label>
+          <input type="text" id="quick-judul" placeholder="Contoh: Pemanfaatan Teknologi dalam Pendidikan" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="quick-bidang">Bidang / Mapel / Matkul</label>
+            <select id="quick-bidang">
+              <option value="Teknologi & Informatika">Teknologi & Informatika</option>
+              <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+              <option value="Ilmu Pengetahuan Alam (IPA)">Ilmu Pengetahuan Alam (IPA)</option>
+              <option value="Ilmu Pengetahuan Sosial (IPS)">Ilmu Pengetahuan Sosial (IPS)</option>
+              <option value="Pendidikan Kewarganegaraan">Pendidikan Kewarganegaraan</option>
+              <option value="Ekonomi / Manajemen">Ekonomi / Manajemen</option>
+              <option value="Umum">Umum</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="quick-jenis">Jenis Makalah</label>
+            <select id="quick-jenis">
+              <option value="Ilmiah / Akademik">Ilmiah / Akademik</option>
+              <option value="Studi Kasus">Studi Kasus</option>
+              <option value="Ringkasan Materi">Ringkasan Materi</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="quick-kata-kunci">Kata Kunci / Fokus Pembahasan (Opsional)</label>
+          <input type="text" id="quick-kata-kunci" placeholder="Contoh: dampak positif, tantangan, solusi" />
+        </div>
+        <div class="action-grid">
+          <button id="btn-generate" class="btn btn-primary btn-block" type="button">
+            Buat Kerangka Otomatis
+          </button>
+          <button id="btn-copy-prompt" class="btn btn-outline btn-block" type="button">
+            Salin Prompt untuk AI
+          </button>
+        </div>
+        <button id="btn-toggle-prompt" class="btn btn-ghost btn-block btn-sm" type="button">
+          Lihat Prompt
+        </button>
+        <div id="prompt-preview-box" class="prompt-box hidden">
+          <textarea id="prompt-output" rows="6" readonly></textarea>
+        </div>
+      </div>
+
+      <!-- Halaman Cover & Upload Logo -->
+      <div class="card">
+        <h2>3. Halaman Cover & Upload Logo</h2>
+        <div class="form-group">
+          <label for="inp-logo">Upload Logo Sekolah / Kampus (PNG/JPG)</label>
+          <div class="logo-upload-row">
+            <input type="file" id="inp-logo" accept="image/*" />
+            <button id="btn-hapus-logo" class="btn btn-secondary btn-sm hidden" type="button">Hapus Logo</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="inp-judul">Judul Lengkap</label>
+          <textarea id="inp-judul" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="inp-keterangan">Keterangan Tugas</label>
+          <textarea id="inp-keterangan" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="inp-penulis">Nama Penulis (1 baris per nama / kelompok)</label>
+          <textarea id="inp-penulis" rows="3"></textarea>
+        </div>
+        <div class="form-group" id="group-pengampu">
+          <label for="inp-pengampu">Guru / Dosen Pengampu (Opsional)</label>
+          <input type="text" id="inp-pengampu" placeholder="Contoh: Dr. Andi Wijaya, M.Kom" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inp-instansi">Program Studi / Kelas / Jurusan</label>
+            <input type="text" id="inp-instansi" />
+          </div>
+          <div class="form-group">
+            <label for="inp-fakultas">Nama Sekolah / Fakultas</label>
+            <input type="text" id="inp-fakultas" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inp-kota">Kota</label>
+            <input type="text" id="inp-kota" />
+          </div>
+          <div class="form-group">
+            <label for="inp-tahun">Tahun</label>
+            <input type="text" id="inp-tahun" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Kata Pengantar -->
+      <div class="card" id="card-kata-pengantar">
+        <h2>4. Kata Pengantar</h2>
+        <div class="form-group">
+          <label for="inp-pengantar">Isi Kata Pengantar</label>
+          <textarea id="inp-pengantar" rows="5"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inp-pengantar-tanggal">Tanggal (Contoh: 25 Desember 2026)</label>
+            <input type="text" id="inp-pengantar-tanggal" />
+          </div>
+          <div class="form-group">
+            <label for="inp-pengantar-ttd">Tertanda (Contoh: Penulis)</label>
+            <input type="text" id="inp-pengantar-ttd" />
+          </div>
+        </div>
+      </div>
+
+      <!-- BAB I -->
+      <div class="card">
+        <h2>5. BAB I Pendahuluan</h2>
+        <div class="form-group">
+          <label for="inp-latar">1.1 Latar Belakang</label>
+          <textarea id="inp-latar" rows="4"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="inp-rumusan">1.2 Rumusan Masalah (1 baris per poin)</label>
+          <textarea id="inp-rumusan" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="inp-tujuan">1.3 Tujuan Penulisan (1 baris per poin)</label>
+          <textarea id="inp-tujuan" rows="3"></textarea>
+        </div>
+      </div>
+
+      <!-- BAB II dengan Sub-bab Dinamis -->
+      <div class="card">
+        <div class="card-header-flex">
+          <h2>6. BAB II Pembahasan (Sub-bab Dinamis)</h2>
+          <button id="btn-add-subbab" class="btn btn-outline btn-sm" type="button">+ Tambah Sub-bab</button>
+        </div>
+        <div id="subbab-container" class="subbab-list"></div>
+      </div>
+
+      <!-- BAB III -->
+      <div class="card">
+        <h2>7. BAB III Penutup</h2>
+        <div class="form-group">
+          <label for="inp-kesimpulan">3.1 Kesimpulan</label>
+          <textarea id="inp-kesimpulan" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="inp-saran">3.2 Saran</label>
+          <textarea id="inp-saran" rows="3"></textarea>
+        </div>
+      </div>
+
+      <!-- Daftar Pustaka -->
+      <div class="card" id="card-pustaka">
+        <h2>8. Daftar Pustaka</h2>
+        <div class="form-group">
+          <label for="inp-pustaka">Referensi (1 baris per sumber)</label>
+          <textarea id="inp-pustaka" rows="4"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel Pratinjau Kertas A4 -->
+    <section id="panel-pratinjau" class="panel-pratinjau">
+      <div class="paper-stack" id="paper-stack">
+        <!-- Halaman Cover -->
+        <article class="paper page-cover">
+          <div>
+            <div class="cover-title" id="out-judul"></div>
+            <p class="cover-subtitle" id="out-keterangan"></p>
+          </div>
+
+          <div class="cover-logo">
+            <div class="logo-circle" id="out-logo-placeholder">
+              <span>LOGO</span>
+            </div>
+            <img id="out-logo-img" class="logo-img hidden" alt="Logo Institusi" />
+          </div>
+
+          <div class="cover-authors">
+            <p class="label-oleh">Disusun Oleh:</p>
+            <div id="out-penulis"></div>
+            <div id="out-pengampu-wrap" class="pengampu-wrap hidden">
+              <p class="label-oleh" style="margin-top: 14px;" id="label-pengampu">Dosen Pengampu:</p>
+              <div id="out-pengampu"></div>
+            </div>
+          </div>
+
+          <div class="cover-footer">
+            <div id="out-instansi"></div>
+            <div id="out-fakultas"></div>
+            <div id="out-kota-tahun"></div>
+          </div>
+        </article>
+
+        <!-- Halaman Kata Pengantar -->
+        <article class="paper" id="page-kata-pengantar">
+          <h2 class="chapter-title">KATA PENGANTAR</h2>
+          <div class="body-text" id="out-pengantar"></div>
+          <div class="ttd-block">
+            <div id="out-pengantar-kota-tgl"></div>
+            <div class="ttd-space"></div>
+            <div id="out-pengantar-ttd"></div>
+          </div>
+        </article>
+
+        <!-- Halaman Daftar Isi -->
+        <article class="paper" id="page-daftar-isi">
+          <h2 class="chapter-title">DAFTAR ISI</h2>
+          <ul class="toc-list" id="out-toc"></ul>
+        </article>
+
+        <!-- Halaman BAB I -->
+        <article class="paper">
+          <h2 class="chapter-title">BAB I<br />PENDAHULUAN</h2>
+          <h3 class="sub-title">1.1 Latar Belakang</h3>
+          <div class="body-text" id="out-latar"></div>
+
+          <h3 class="sub-title">1.2 Rumusan Masalah</h3>
+          <ol class="body-list" id="out-rumusan"></ol>
+
+          <h3 class="sub-title">1.3 Tujuan Penulisan</h3>
+          <ol class="body-list" id="out-tujuan"></ol>
+        </article>
+
+        <!-- Halaman BAB II -->
+        <article class="paper">
+          <h2 class="chapter-title">BAB II<br />PEMBAHASAN</h2>
+          <div id="out-pembahasan-container"></div>
+        </article>
+
+        <!-- Halaman BAB III -->
+        <article class="paper">
+          <h2 class="chapter-title">BAB III<br />PENUTUP</h2>
+          <h3 class="sub-title">3.1 Kesimpulan</h3>
+          <div class="body-text" id="out-kesimpulan"></div>
+
+          <h3 class="sub-title">3.2 Saran</h3>
+          <div class="body-text" id="out-saran"></div>
+        </article>
+
+        <!-- Halaman Daftar Pustaka -->
+        <article class="paper" id="page-pustaka">
+          <h2 class="chapter-title">DAFTAR PUSTAKA</h2>
+          <div class="bibliography" id="out-pustaka"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Konfirmasi Kustom -->
+  <div id="confirm-modal" class="modal-overlay hidden no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">⚠️</div>
+      <h3 id="modal-title">Timpa Isi Makalah?</h3>
+      <p id="modal-message">
+        Isi makalah yang sedang kamu edit akan ditimpa dengan data baru. Yakin ingin melanjutkan?
+      </p>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn btn-secondary" type="button">Batal</button>
+        <button id="modal-confirm" class="btn btn-danger" type="button">Ya, Timpa Isi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="toast hidden no-print" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
