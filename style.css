@@ -1,0 +1,584 @@
+/* Reset & Variabel Tema Biru Gelap (Midnight Navy) */
+:root {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-elevated: #1e293b;
+  --border: #2a3a52;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --primary: #2563eb;
+  --primary-hover: #3b82f6;
+  --danger: #dc2626;
+  --danger-hover: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.brand h1 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Tombol */
+.btn {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--surface-elevated);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background: #2b3c54;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #93c5fd;
+  border-color: #2563eb;
+}
+
+.btn-outline:hover {
+  background: rgba(37, 99, 235, 0.15);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.btn-ghost:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: var(--danger-hover);
+}
+
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.btn-block {
+  width: 100%;
+  padding: 10px 14px;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Tab Mobile */
+.mobile-tabs {
+  display: none;
+  margin-top: 10px;
+  background: var(--bg);
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  gap: 4px;
+}
+
+.tab-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Workspace Split-Screen */
+.workspace {
+  display: grid;
+  grid-template-columns: 440px 1fr;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1440px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+/* Panel Editor */
+.panel-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.card-highlight {
+  border-color: #2563eb;
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.14), rgba(17, 24, 39, 1));
+}
+
+.card h2 {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #f1f5f9;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.form-group {
+  margin-bottom: 10px;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #cbd5e1;
+}
+
+input[type="text"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #f8fafc;
+  background: var(--bg);
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-hover);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.prompt-box {
+  margin-top: 8px;
+}
+
+.prompt-box textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+/* Panel Pratinjau Kertas A4 (Tetap Putih Bersih untuk Cetak) */
+.panel-pratinjau {
+  display: flex;
+  justify-content: center;
+}
+
+.paper-stack {
+  width: 100%;
+  max-width: 794px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.paper {
+  width: 100%;
+  min-height: 980px;
+  background: #fff;
+  color: #000;
+  font-family: "Times New Roman", Times, serif;
+  padding: 56px 64px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  border-radius: 4px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Cover */
+.page-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.cover-title {
+  font-size: 18px;
+  font-weight: bold;
+  text-transform: uppercase;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.cover-subtitle {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cover-logo {
+  margin: 40px auto;
+}
+
+.logo-circle {
+  width: 110px;
+  height: 110px;
+  border: 2px solid #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-family: system-ui, sans-serif;
+  letter-spacing: 1px;
+}
+
+.cover-authors {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.label-oleh {
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.cover-footer {
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  line-height: 1.7;
+  margin-top: 40px;
+}
+
+/* Isi Makalah */
+.chapter-title {
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.sub-title {
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 18px;
+  margin-bottom: 8px;
+}
+
+.body-text {
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.body-text p {
+  text-indent: 32px;
+  margin-bottom: 10px;
+}
+
+.body-list {
+  font-size: 14px;
+  line-height: 1.8;
+  padding-left: 24px;
+  margin-bottom: 12px;
+}
+
+.toc-list {
+  list-style: none;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.toc-list li {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dotted #94a3b8;
+}
+
+.toc-sub {
+  padding-left: 24px;
+}
+
+.bibliography p {
+  font-size: 14px;
+  line-height: 1.8;
+  padding-left: 32px;
+  text-indent: -32px;
+  margin-bottom: 10px;
+}
+
+/* Modal Konfirmasi Kustom */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(2, 6, 23, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 390px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+}
+
+.modal-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.modal-card h3 {
+  font-size: 17px;
+  color: #f8fafc;
+  margin-bottom: 8px;
+}
+
+.modal-card p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.modal-actions .btn {
+  flex: 1;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  background: var(--surface-elevated);
+  color: #f8fafc;
+  border: 1px solid var(--primary-hover);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Responsif untuk Layar HP */
+@media (max-width: 899px) {
+  .mobile-tabs {
+    display: flex;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .panel-pratinjau {
+    display: none;
+  }
+
+  .workspace.show-preview .panel-editor {
+    display: none;
+  }
+
+  .workspace.show-preview .panel-pratinjau {
+    display: flex;
+  }
+
+  .paper {
+    padding: 28px 20px;
+    min-height: auto;
+  }
+
+  .cover-title {
+    font-size: 15px;
+  }
+
+  .body-text,
+  .body-list,
+  .toc-list,
+  .bibliography p {
+    font-size: 13px;
+  }
+
+  .form-row,
+  .action-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Pengaturan Cetak PDF */
+@media print {
+  @page {
+    size: A4;
+    margin: 25mm 25mm 25mm 30mm;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .workspace {
+    display: block;
+    padding: 0;
+    margin: 0;
+  }
+
+  .panel-pratinjau {
+    display: block !important;
+  }
+
+  .paper-stack {
+    max-width: none;
+    gap: 0;
+  }
+
+  .paper {
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    min-height: auto;
+    page-break-after: always;
+  }
+
+  .paper:last-child {
+    page-break-after: auto;
+  }
+}
